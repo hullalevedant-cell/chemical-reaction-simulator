@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Reactions</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('simulator') }}">Simulator</a>
+    <a href="{{ url_for('add_reaction_page') }}">Add Reaction</a>
+    <a href="{{ url_for('analytics') }}">Analytics</a>
+  </nav>
+
+  <main class="container">
+    <h2>Saved Reactions</h2>
+
+    <section class="card">
+      <form method="GET" action="{{ url_for('search') }}" class="search-form">
+        <input type="text" name="query" value="{{ query or '' }}" placeholder="Search by reactants/products/description" />
+        <input type="text" name="reaction_type" value="{{ reaction_type or '' }}" placeholder="Search by reaction type" />
+        <select name="class_level">
+          <option value="" {% if not class_level %}selected{% endif %}>All Classes</option>
+          <option value="Class 9" {% if class_level == 'Class 9' %}selected{% endif %}>Class 9</option>
+          <option value="Class 10" {% if class_level == 'Class 10' %}selected{% endif %}>Class 10</option>
+          <option value="Class 11" {% if class_level == 'Class 11' %}selected{% endif %}>Class 11</option>
+          <option value="Class 12" {% if class_level == 'Class 12' %}selected{% endif %}>Class 12</option>
+          <option value="General" {% if class_level == 'General' %}selected{% endif %}>General</option>
+        </select>
+        <button class="btn" type="submit">Search</button>
+        <a class="btn secondary" href="{{ url_for('reactions') }}">Reset</a>
+      </form>
+    </section>
+
+    <section class="card table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Class</th>
+              <th>Reactants</th>
+              <th>Products</th>
+              <th>Balanced Equation</th>
+              <th>Type</th>
+              <th>Energy</th>
+              <th>Description</th>
+              <th>Created By</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for reaction in reactions %}
+            <tr>
+              <td>{{ reaction.id }}</td>
+              <td>{{ reaction.class_level }}</td>
+              <td>{{ reaction.reactants }}</td>
+              <td>{{ reaction.products }}</td>
+              <td>{{ reaction.balanced_equation }}</td>
+              <td>{{ reaction.reaction_type }}</td>
+              <td>{{ reaction.energy_type }}</td>
+              <td>{{ reaction.description }}</td>
+              <td>{{ reaction.created_by }}</td>
+              <td>{{ reaction.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="10">No reactions found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

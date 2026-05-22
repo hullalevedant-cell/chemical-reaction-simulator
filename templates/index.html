@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemical Reaction Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-overlay">
+      <h1>Chemical Reaction Simulator</h1>
+      <p>Class 9-12 chemistry reactions, balancing, analytics, and custom reaction storage.</p>
+      <div class="button-row">
+        <a class="btn" href="{{ url_for('simulator') }}">Start Simulation</a>
+        <a class="btn ghost" href="{{ url_for('add_reaction_page') }}">Add Custom Reaction</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-3">
+      <article class="card">
+        <h3>Textbook Reaction Bank</h3>
+        <p>Includes curated school-level reactions from Class 9, 10, 11, and 12 topics.</p>
+      </article>
+      <article class="card">
+        <h3>Equation Balancing</h3>
+        <p>Balances equations automatically with SymPy matrix/null-space method.</p>
+      </article>
+      <article class="card">
+        <h3>Analytics & Insights</h3>
+        <p>Visualize reaction counts by class and type with simple built-in graphs.</p>
+      </article>
+    </section>
+
+    <section class="card quick-links">
+      <a href="{{ url_for('reactions') }}">View All Reactions</a>
+      <a href="{{ url_for('analytics') }}">View Analytics</a>
+    </section>
+  </main>
+</body>
+</html>

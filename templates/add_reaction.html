@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Custom Reaction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('simulator') }}">Simulator</a>
+    <a href="{{ url_for('reactions') }}">All Reactions</a>
+    <a href="{{ url_for('analytics') }}">Analytics</a>
+  </nav>
+
+  <main class="container">
+    <h2>Add Custom Reaction</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <form method="POST" action="{{ url_for('save_reaction') }}">
+        <label>Reactants</label>
+        <input type="text" name="reactants" placeholder="Fe + CuSO4" required />
+
+        <label>Products</label>
+        <input type="text" name="products" placeholder="FeSO4 + Cu" required />
+
+        <label>Reaction Type</label>
+        <input type="text" name="reaction_type" placeholder="Single Displacement" required />
+
+        <label>Energy Type</label>
+        <input type="text" name="energy_type" placeholder="Exothermic" required />
+
+        <label>Class Level</label>
+        <select name="class_level" required>
+          <option value="Class 9">Class 9</option>
+          <option value="Class 10">Class 10</option>
+          <option value="Class 11">Class 11</option>
+          <option value="Class 12">Class 12</option>
+          <option value="General" selected>General</option>
+        </select>
+
+        <label>Description</label>
+        <textarea name="description" rows="4" placeholder="Brief explanation" required></textarea>
+
+        <label>Created By</label>
+        <input type="text" name="created_by" placeholder="Student name or team" />
+
+        <button class="btn" type="submit">Save Reaction</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

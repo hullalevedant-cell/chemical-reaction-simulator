@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reaction Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('add_reaction_page') }}">Add Reaction</a>
+    <a href="{{ url_for('reactions') }}">All Reactions</a>
+    <a href="{{ url_for('analytics') }}">Analytics</a>
+  </nav>
+
+  <main class="container">
+    <h2>Reaction Simulator</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <h3>Choose Predefined Reaction (Class 9-12)</h3>
+      <form method="POST" action="{{ url_for('simulate') }}">
+        <label for="selected_reaction_id">Select Reaction</label>
+        <select id="selected_reaction_id" name="selected_reaction_id">
+          <option value="">-- Select from textbook bank --</option>
+          {% for item in reaction_choices %}
+            <option value="{{ item.id }}">{{ item.class_level }} | {{ item.reactants }} -> {{ item.products }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit">Simulate Selected</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Or Enter Reactants Manually</h3>
+      <form method="POST" action="{{ url_for('simulate') }}">
+        <label for="species_picker">Hands-on Reactant Builder</label>
+        <div class="builder-row">
+          <select id="species_picker">
+            <option value="">-- Choose compound/element --</option>
+            {% for item in species_options %}
+              <option value="{{ item }}">{{ item }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn secondary" type="button" id="add_species_btn">Add +</button>
+          <button class="btn secondary" type="button" id="clear_species_btn">Clear</button>
+        </div>
+
+        <label for="reactants">Enter Reactants (Example: Zn + HCl)</label>
+        <input type="text" id="reactants" name="reactants" required />
+        <small class="helper-text">Tip: Select compounds from dropdown and click Add + to build reactants quickly.</small>
+        <button class="btn" type="submit">Simulate</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Balance Equation</h3>
+      <form method="POST" action="{{ url_for('balance_direct') }}">
+        <label for="balance_reactants">Reactants</label>
+        <input type="text" id="balance_reactants" name="balance_reactants" placeholder="C2H6 + O2" required />
+
+        <label for="balance_products">Products</label>
+        <input type="text" id="balance_products" name="balance_products" placeholder="CO2 + H2O" required />
+
+        <button class="btn" type="submit">Balance Equation</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Recent History</h3>
+      {% if recent_history %}
+      <ul>
+        {% for item in recent_history %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No simulations yet.</p>
+      {% endif %}
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('simulator') }}">Simulator</a>
+    <a href="{{ url_for('add_reaction_page') }}">Add Reaction</a>
+    <a href="{{ url_for('reactions') }}">All Reactions</a>
+    <a href="{{ url_for('analytics') }}">Analytics</a>
+  </nav>
+
+  <main class="container">
+    <h2>Simulation Result</h2>
+
+    <section class="card">
+      {% if result.found %}
+        <p><strong>Class:</strong> {{ result.class_level }}</p>
+        <p><strong>Reactants:</strong> {{ result.reactants }}</p>
+        <p><strong>Products:</strong> {{ result.products }}</p>
+        <p><strong>Balanced Equation:</strong> {{ result.balanced_equation }}</p>
+        <p><strong>Reaction Type:</strong> {{ result.reaction_type }}</p>
+        <p><strong>Energy Type:</strong> {{ result.energy_type }}</p>
+        <p><strong>Description:</strong> {{ result.description }}</p>
+        <p><strong>Created By:</strong> {{ result.created_by }}</p>
+      {% else %}
+        <p><strong>Your Input:</strong> {{ result.reactants }}</p>
+        <p>{{ result.message }}</p>
+      {% endif %}
+
+      <div class="button-row">
+        <a class="btn" href="{{ url_for('simulator') }}">Try Another</a>
+        <a class="btn" href="{{ url_for('add_reaction_page') }}">Add This Reaction</a>
+      </div>
+    </section>
+
+    {% if result.found and graph_data %}
+    <section class="card">
+      <h3>Graph 1: Concentration vs Time</h3>
+      <svg viewBox="0 0 640 240" class="trend-svg" role="img" aria-label="Concentration vs time graph">
+        <rect x="0" y="0" width="640" height="240" fill="#f8fafc"></rect>
+        {% for line in graph_data.concentration_lines %}
+        <polyline points="{{ line.points }}" fill="none" stroke="{{ line.color }}" stroke-width="3"></polyline>
+        {% endfor %}
+      </svg>
+      <div class="legend-row">
+        {% for line in graph_data.concentration_lines %}
+        <span><i style="background: {{ line.color }};"></i>{{ line.name }}</span>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Graph 2: Reaction Rate vs Time</h3>
+      <svg viewBox="0 0 640 240" class="trend-svg" role="img" aria-label="Reaction rate vs time graph">
+        <rect x="0" y="0" width="640" height="240" fill="#f8fafc"></rect>
+        <polyline points="{{ graph_data.rate_points }}" fill="none" stroke="#be123c" stroke-width="4"></polyline>
+      </svg>
+      <p class="helper-text">Model used: simple first-order style decay, k = 0.35 (academic visualization).</p>
+    </section>
+
+    <section class="card">
+      <h3>Graph 3: Conversion Percentage vs Time</h3>
+      <svg viewBox="0 0 640 240" class="trend-svg" role="img" aria-label="Conversion percentage vs time graph">
+        <rect x="0" y="0" width="640" height="240" fill="#f8fafc"></rect>
+        <polyline points="{{ graph_data.conversion_points }}" fill="none" stroke="#0369a1" stroke-width="4"></polyline>
+      </svg>
+      <div class="trend-labels">
+        {% for idx in range(graph_data.time_labels|length) %}
+        <span>t={{ graph_data.time_labels[idx] }}: {{ graph_data.conversion_values[idx] }}%</span>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

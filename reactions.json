@@ -1,0 +1,218 @@
+[
+  {
+    "reactants": "Mg + O2",
+    "products": "MgO",
+    "reaction_type": "Combination",
+    "energy_type": "Exothermic",
+    "description": "Magnesium burns in oxygen to form magnesium oxide.",
+    "class_level": "Class 9",
+    "created_by": "system"
+  },
+  {
+    "reactants": "Zn + HCl",
+    "products": "ZnCl2 + H2",
+    "reaction_type": "Single Displacement",
+    "energy_type": "Exothermic",
+    "description": "Zinc displaces hydrogen from hydrochloric acid.",
+    "class_level": "Class 9",
+    "created_by": "system"
+  },
+  {
+    "reactants": "CaCO3",
+    "products": "CaO + CO2",
+    "reaction_type": "Thermal Decomposition",
+    "energy_type": "Endothermic",
+    "description": "Calcium carbonate decomposes on heating.",
+    "class_level": "Class 9",
+    "created_by": "system"
+  },
+  {
+    "reactants": "Fe + CuSO4",
+    "products": "FeSO4 + Cu",
+    "reaction_type": "Single Displacement",
+    "energy_type": "Exothermic",
+    "description": "Iron displaces copper from copper sulfate solution.",
+    "class_level": "Class 9",
+    "created_by": "system"
+  },
+  {
+    "reactants": "Na2SO4 + BaCl2",
+    "products": "BaSO4 + NaCl",
+    "reaction_type": "Double Displacement",
+    "energy_type": "Mildly Exothermic",
+    "description": "White precipitate of barium sulfate is formed.",
+    "class_level": "Class 9",
+    "created_by": "system"
+  },
+  {
+    "reactants": "H2 + O2",
+    "products": "H2O",
+    "reaction_type": "Combination",
+    "energy_type": "Exothermic",
+    "description": "Hydrogen combines with oxygen to form water.",
+    "class_level": "Class 10",
+    "created_by": "system"
+  },
+  {
+    "reactants": "HCl + NaOH",
+    "products": "NaCl + H2O",
+    "reaction_type": "Neutralization",
+    "energy_type": "Exothermic",
+    "description": "Acid-base reaction forms salt and water.",
+    "class_level": "Class 10",
+    "created_by": "system"
+  },
+  {
+    "reactants": "AgNO3 + NaCl",
+    "products": "AgCl + NaNO3",
+    "reaction_type": "Double Displacement",
+    "energy_type": "Mildly Exothermic",
+    "description": "Silver chloride precipitate forms.",
+    "class_level": "Class 10",
+    "created_by": "system"
+  },
+  {
+    "reactants": "CH4 + O2",
+    "products": "CO2 + H2O",
+    "reaction_type": "Combustion",
+    "energy_type": "Exothermic",
+    "description": "Complete combustion of methane produces carbon dioxide and water.",
+    "class_level": "Class 10",
+    "created_by": "system"
+  },
+  {
+    "reactants": "Fe2O3 + Al",
+    "products": "Al2O3 + Fe",
+    "reaction_type": "Displacement (Thermite)",
+    "energy_type": "Highly Exothermic",
+    "description": "Aluminum reduces iron(III) oxide in thermite reaction.",
+    "class_level": "Class 10",
+    "created_by": "system"
+  },
+  {
+    "reactants": "Na + H2O",
+    "products": "NaOH + H2",
+    "reaction_type": "Single Displacement",
+    "energy_type": "Highly Exothermic",
+    "description": "Sodium reacts violently with water producing sodium hydroxide and hydrogen.",
+    "class_level": "Class 11",
+    "created_by": "system"
+  },
+  {
+    "reactants": "Ca + H2O",
+    "products": "Ca(OH)2 + H2",
+    "reaction_type": "Single Displacement",
+    "energy_type": "Exothermic",
+    "description": "Calcium reacts with water and releases hydrogen gas.",
+    "class_level": "Class 11",
+    "created_by": "system"
+  },
+  {
+    "reactants": "NH3 + HCl",
+    "products": "NH4Cl",
+    "reaction_type": "Combination",
+    "energy_type": "Exothermic",
+    "description": "Ammonia combines with hydrogen chloride to form ammonium chloride.",
+    "class_level": "Class 11",
+    "created_by": "system"
+  },
+  {
+    "reactants": "N2 + H2",
+    "products": "NH3",
+    "reaction_type": "Combination",
+    "energy_type": "Exothermic",
+    "description": "Haber process for ammonia synthesis.",
+    "class_level": "Class 11",
+    "created_by": "system"
+  },
+  {
+    "reactants": "SO2 + O2",
+    "products": "SO3",
+    "reaction_type": "Oxidation",
+    "energy_type": "Exothermic",
+    "description": "Sulfur dioxide oxidizes to sulfur trioxide in contact process.",
+    "class_level": "Class 11",
+    "created_by": "system"
+  },
+  {
+    "reactants": "C2H5OH + O2",
+    "products": "CO2 + H2O",
+    "reaction_type": "Combustion",
+    "energy_type": "Exothermic",
+    "description": "Combustion of ethanol in air.",
+    "class_level": "Class 11",
+    "created_by": "system"
+  },
+  {
+    "reactants": "KMnO4 + HCl",
+    "products": "KCl + MnCl2 + H2O + Cl2",
+    "reaction_type": "Redox",
+    "energy_type": "Exothermic",
+    "description": "Potassium permanganate oxidizes chloride ions in acidic medium.",
+    "class_level": "Class 12",
+    "created_by": "system"
+  },
+  {
+    "reactants": "K2Cr2O7 + HCl",
+    "products": "KCl + CrCl3 + H2O + Cl2",
+    "reaction_type": "Redox",
+    "energy_type": "Exothermic",
+    "description": "Acidified potassium dichromate oxidizes chloride ions.",
+    "class_level": "Class 12",
+    "created_by": "system"
+  },
+  {
+    "reactants": "MnO2 + HCl",
+    "products": "MnCl2 + H2O + Cl2",
+    "reaction_type": "Redox",
+    "energy_type": "Exothermic",
+    "description": "Laboratory preparation of chlorine gas.",
+    "class_level": "Class 12",
+    "created_by": "system"
+  },
+  {
+    "reactants": "CH3COOH + NaOH",
+    "products": "CH3COONa + H2O",
+    "reaction_type": "Neutralization",
+    "energy_type": "Exothermic",
+    "description": "Acetic acid reacts with sodium hydroxide to form sodium acetate.",
+    "class_level": "Class 12",
+    "created_by": "system"
+  },
+  {
+    "reactants": "C6H12O6 + O2",
+    "products": "CO2 + H2O",
+    "reaction_type": "Oxidation (Respiration)",
+    "energy_type": "Exothermic",
+    "description": "Cellular respiration oxidation of glucose.",
+    "class_level": "Class 12",
+    "created_by": "system"
+  },
+  {
+    "reactants": "C2H5OH",
+    "products": "C2H4 + H2O",
+    "reaction_type": "Dehydration",
+    "energy_type": "Endothermic",
+    "description": "Dehydration of ethanol gives ethene and water.",
+    "class_level": "Class 12",
+    "created_by": "system"
+  },
+  {
+    "reactants": "CaO + H2O",
+    "products": "Ca(OH)2",
+    "reaction_type": "Combination",
+    "energy_type": "Exothermic",
+    "description": "Quicklime reacts with water to form slaked lime.",
+    "class_level": "Class 9",
+    "created_by": "system"
+  },
+  {
+    "reactants": "Pb(NO3)2",
+    "products": "PbO + NO2 + O2",
+    "reaction_type": "Thermal Decomposition",
+    "energy_type": "Endothermic",
+    "description": "Lead nitrate decomposes on heating.",
+    "class_level": "Class 10",
+    "created_by": "system"
+  }
+]

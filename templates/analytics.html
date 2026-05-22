@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reaction Analytics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('simulator') }}">Simulator</a>
+    <a href="{{ url_for('add_reaction_page') }}">Add Reaction</a>
+    <a href="{{ url_for('reactions') }}">All Reactions</a>
+  </nav>
+
+  <main class="container">
+    <h2>Reaction Analytics</h2>
+
+    <section class="card">
+      <h3>Reactions by Class</h3>
+      {% for item in class_bars %}
+        <div class="bar-row">
+          <span>{{ item.label }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ item.percentage }}%"></div></div>
+          <strong>{{ item.value }}</strong>
+        </div>
+      {% else %}
+        <p>No data available.</p>
+      {% endfor %}
+    </section>
+
+    <section class="card">
+      <h3>Top Reaction Types</h3>
+      {% for item in type_bars %}
+        <div class="bar-row">
+          <span>{{ item.label }}</span>
+          <div class="bar-track"><div class="bar-fill alt" style="width: {{ item.percentage }}%"></div></div>
+          <strong>{{ item.value }}</strong>
+        </div>
+      {% else %}
+        <p>No data available.</p>
+      {% endfor %}
+    </section>
+
+    <section class="card">
+      <h3>Recent Reaction Additions Trend</h3>
+      {% if trend_rows %}
+      <svg viewBox="0 0 640 240" class="trend-svg" role="img" aria-label="Trend graph for reaction additions">
+        <rect x="0" y="0" width="640" height="240" fill="#f8fafc"></rect>
+        <polyline points="{{ trend_points }}" fill="none" stroke="#0f766e" stroke-width="4"></polyline>
+      </svg>
+      <div class="trend-labels">
+        {% for day, value in trend_rows %}
+          <span>{{ day }}: {{ value }}</span>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>No trend data available yet.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
